@@ -182,7 +182,7 @@ class _WonderDetailScreenState extends ConsumerState<WonderDetailScreen> {
   }
 
   Future<void> _share(BuildContext context, Wonder wonder) async {
-    const service = ShareService(siteLabel: 'bible-wonders-seven.vercel.app');
+    const service = ShareService(siteLabel: 'wonders-and-hope.vercel.app');
     final messenger = ScaffoldMessenger.of(context);
     try {
       await service.shareWonder(context, wonder);

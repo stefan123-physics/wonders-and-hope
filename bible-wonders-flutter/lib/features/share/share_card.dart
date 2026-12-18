@@ -30,7 +30,7 @@ class ShareCard extends StatelessWidget {
 
   final Wonder wonder;
 
-  /// The only branding on the image, e.g. "bible-wonders-seven.vercel.app".
+  /// The only branding on the image, e.g. "wonders-and-hope.vercel.app".
   final String siteLabel;
 
   @override

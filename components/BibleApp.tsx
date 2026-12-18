@@ -9,6 +9,7 @@ import { BookMarked, RotateCcw, Search, TriangleAlert } from 'lucide-react'
 import AdvancedSearch from '@/components/AdvancedSearch'
 import type { SearchResult } from '@/lib/bibleSearch'
 import SiteFooter from '@/components/SiteFooter'
+import PlayStoreBadge from '@/components/PlayStoreBadge'
 import GuidedTour, { type TourTarget } from '@/components/GuidedTour'
 
 interface Chapter {
@@ -272,6 +273,7 @@ export default function BibleApp({ bookIndex }: { bookIndex: BibleIndex }) {
             Read the complete Old and New Testament from the {bookIndex.bibleName} in a beautiful,
             modern interface
           </p>
+          {view !== 'reader' && <PlayStoreBadge className="mt-4" />}
         </header>
 
         {/* Main Content */}

@@ -40,7 +40,7 @@ const SOCIAL_LINKS = [
       'bg-pine-700 hover:bg-green-600 dark:bg-green-900/80 dark:hover:bg-green-500',
   },
   {
-    href: 'https://github.com/raimonvibe/',
+    href: 'https://github.com/stefan123-physics/',
     label: 'GitHub',
     icon: 'fab fa-github',
     className:
@@ -114,12 +114,12 @@ export default function SiteFooter({
           <p className="font-sans text-sm text-pine-300 dark:text-ocean-400">
             &copy; {year}{' '}
             <a
-              href="https://github.com/raimonvibe"
+              href="https://github.com/stefan123-physics"
               target="_blank"
               rel="noopener noreferrer"
               className="text-pine-100 dark:text-ocean-200 hover:underline"
             >
-              raimonvibe
+              stefan123-physics
             </a>
             . MIT License.
           </p>

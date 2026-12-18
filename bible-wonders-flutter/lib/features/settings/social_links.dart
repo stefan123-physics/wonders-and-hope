@@ -119,7 +119,7 @@ const socialLinks = <SocialLink>[
   ),
   SocialLink(
     label: 'GitHub',
-    url: 'https://github.com/raimonvibe/',
+    url: 'https://github.com/stefan123-physics/',
     icon: FontAwesomeIcons.github,
     colour: _onDark,
   ),

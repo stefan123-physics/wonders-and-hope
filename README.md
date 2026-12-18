@@ -1,4 +1,4 @@
-[![Wonders and Hope](public/og-image.png)](https://github.com/raimonvibe/bible-wonders)
+[![Wonders and Hope](public/og-image.png)](https://github.com/stefan123-physics/wonders-and-hope)
 
 # Wonders and Hope
 
@@ -17,7 +17,7 @@ Bible. Alongside it sits a catalog of **178 wonders**: every divine miracle
 involving people, each with a short written card and a link straight into the
 chapter it happened in, with its verses highlighted.
 
-Built on [raimonvibe/bible-old-and-new-testament](https://github.com/raimonvibe/bible-old-and-new-testament).
+Built on [stefan123-physics/bible-old-and-new-testament](https://github.com/stefan123-physics/bible-old-and-new-testament).
 
 ## What it does
 

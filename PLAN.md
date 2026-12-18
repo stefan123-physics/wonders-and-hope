@@ -8,7 +8,7 @@ Last updated: 2026-07-30
 ## Product summary
 
 - **App name:** Wonders and Hope
-- **Base:** Clone and expand [raimonvibe/bible-old-and-new-testament](https://github.com/raimonvibe/bible-old-and-new-testament)
+- **Base:** Clone and expand [stefan123-physics/bible-old-and-new-testament](https://github.com/stefan123-physics/bible-old-and-new-testament)
 - **Scope:** Divine miracles involving humans (miracles only; borderline included)
 - **Tone:** Modest, respectful of Christianity and Scripture; hope/reflection style
 - **Bible text:** World English Bible (WEB), English source; browser translate OK for UI + tour + quotes
@@ -130,7 +130,7 @@ With Gospel parallels counted separately + borderline included + plagues grouped
 
 ### Phase 1 — Scaffold
 
-- [x] Clone `raimonvibe/bible-old-and-new-testament` into this workspace
+- [x] Clone `stefan123-physics/bible-old-and-new-testament` into this workspace
 - [x] Preserve `PLAN.md` at root through clone (copy back if clone overwrites folder)
 - [x] `npm install` / run dev; confirm Bible reader works
 - [x] Note upstream tour files: `lib/miraclesTour.ts`, `components/GuidedTour.tsx`, speech hooks

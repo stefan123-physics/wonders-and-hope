@@ -37,7 +37,7 @@ const structuredData = {
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       featureList: [
-        'Read all 66 books and 1,189 chapters',
+        'Read all 66 books and 1,190 chapters',
         'Search across the full text',
         'Listen with browser text-to-speech',
         'Green and blue reading themes',
@@ -52,7 +52,7 @@ const structuredData = {
       alternateName: 'WEB',
       bookEdition: 'World English Bible',
       inLanguage: 'en',
-      numberOfPages: 1189,
+      numberOfPages: 1190,
       isAccessibleForFree: true,
       license: 'https://creativecommons.org/publicdomain/zero/1.0/',
       genre: 'Religious text',
@@ -66,7 +66,7 @@ const structuredData = {
 export const metadata: Metadata = {
   title: 'Wonders and Hope — the Bible’s miracles, passage by passage',
   description:
-    "178 wonders from the World English Bible, each with a short card and the passage open beside it. Read the whole Bible too — 66 books, 1,189 chapters.",
+    "178 wonders from the World English Bible, each with a short card and the passage open beside it. Read the whole Bible too — 66 books, 1,190 chapters.",
   keywords: ['Bible', 'miracles', 'wonders', 'Old Testament', 'New Testament', 'Scripture', 'World English Bible', 'Gospel', 'hope'],
   authors: [{ name: 'raimonvibe' }],
   creator: 'raimonvibe',
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Wonders and Hope — the Bible’s miracles, passage by passage',
     description:
-      "178 wonders from the World English Bible, each with a short card and the passage open beside it. Read the whole Bible too — 66 books, 1,189 chapters.",
+      "178 wonders from the World English Bible, each with a short card and the passage open beside it. Read the whole Bible too — 66 books, 1,190 chapters.",
     url: SITE_URL,
     siteName: SITE_NAME,
     images: [
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Wonders and Hope — the Bible’s miracles, passage by passage',
     description:
-      "178 wonders from the World English Bible, each with a short card and the passage open beside it. Read the whole Bible too — 66 books, 1,189 chapters.",
+      "178 wonders from the World English Bible, each with a short card and the passage open beside it. Read the whole Bible too — 66 books, 1,190 chapters.",
     images: ['/og-image.png'],
   },
   icons: {

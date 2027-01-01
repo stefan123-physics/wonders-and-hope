@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react'
 import { BookOpen, ChevronLeft, Search } from 'lucide-react'
-import { isExtraChapter } from '@/lib/extraChapters'
 
 interface Chapter {
   id: string
@@ -78,11 +77,11 @@ export default function ChapterSelector({
               <button
                 key={chapter.id}
                 onClick={() => onSelectChapter(chapter.id)}
-                aria-label={`Chapter ${chapter.number}${isExtraChapter(chapter.id) ? ', extra psalm' : ''}`}
+                aria-label={`Chapter ${chapter.number}`}
                 aria-pressed={selectedChapterId === chapter.id}
                 className={`
                   aspect-square rounded-xl transition-all duration-200
-                  flex flex-col items-center justify-center font-display font-semibold text-base md:text-lg
+                  flex items-center justify-center font-display font-semibold text-base md:text-lg
                   hover:scale-110 hover:shadow-lg
                   ${
                     selectedChapterId === chapter.id
@@ -92,11 +91,6 @@ export default function ChapterSelector({
                 `}
               >
                 {chapter.number}
-                {isExtraChapter(chapter.id) && (
-                  <span className="font-sans text-[0.65rem] font-medium leading-none" aria-hidden="true">
-                    extra
-                  </span>
-                )}
               </button>
             ))}
           </div>

@@ -40,7 +40,7 @@ function loadCatalog() {
         outDir,
         rootDir: ROOT,
         module: 'commonjs',
-        moduleResolution: 'node',
+        moduleResolution: 'bundler',
         incremental: false,
         jsx: 'react-jsx',
         paths: { '@/*': [path.join(ROOT, '*')] },

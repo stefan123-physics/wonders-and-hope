@@ -13,7 +13,7 @@
 
 A reading of the Bible's miracles, with the passage open beside you.
 
-The whole Bible is here to read — 66 books, 1,189 chapters of the World English
+The whole Bible is here to read — 66 books, 1,190 chapters of the World English
 Bible. Alongside it sits a catalog of **178 wonders**: every divine miracle
 involving people, each with a short written card and a link straight into the
 chapter it happened in, with its verses highlighted.

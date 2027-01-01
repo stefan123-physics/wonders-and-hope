@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /**
- * Exports the wonder catalog as a JSON asset for the Flutter app.
+ * Exports the wonder catalog as JSON, for audit-ranges.js to read.
  *
  * The TypeScript catalog in lib/wonders/ stays the single source of truth: the
  * cards are written there, `validate-wonders.js` is what proves their quotes
- * are verbatim, and this script only ever reads. Nothing is hand-copied into
- * Dart.
+ * are verbatim, and this script only ever reads.
  *
  * Run `npm run validate:wonders` first — this script refuses to export a
  * catalog it cannot vouch for unless --skip-validate is passed.
@@ -19,21 +18,7 @@ const os = require('node:os')
 const path = require('node:path')
 
 const ROOT = path.resolve(__dirname, '..')
-const OUT = path.join(ROOT, 'bible-wonders-flutter/assets/wonders.json')
-
-/**
- * The theme and era ids the Dart enums in
- * bible-wonders-flutter/lib/models/wonder.dart know how to parse. If the TS
- * catalog grows a value that isn't here, the export fails rather than shipping
- * a JSON the app will choke on at runtime.
- */
-const KNOWN_THEMES = [
-  'healing', 'raising', 'nature', 'provision', 'rescue', 'judgment', 'sign',
-]
-const KNOWN_ERAS = [
-  'torah', 'conquest', 'kingdoms', 'prophets', 'exile',
-  'matthew', 'mark', 'luke', 'john', 'acts',
-]
+const OUT = path.join(ROOT, 'build/wonders.json')
 
 /* --- compile the catalog with the project's own tsc ----------------------- */
 
@@ -90,7 +75,7 @@ function loadCatalog() {
 
 /* --- shaping -------------------------------------------------------------- */
 
-/** Drops undefined keys so the JSON stays free of nulls Dart has to ignore. */
+/** Drops undefined keys so the JSON stays free of nulls. */
 function compact(obj) {
   const out = {}
   for (const [key, value] of Object.entries(obj)) {
@@ -130,7 +115,7 @@ function wonderJson(w) {
     reflectionQuestion: w.reflectionQuestion,
     distinctive: w.distinctive,
     alsoSee: w.alsoSee ? w.alsoSee.map(passageJson) : undefined,
-    /* Precomputed so the app never has to ask "is this card finished?" */
+    /* Precomputed so readers never have to ask "is this card finished?" */
     authored: Boolean(w.whatHappened && w.hopeMeaning && w.reflectionQuestion),
   })
 }
@@ -151,28 +136,8 @@ function main() {
   const { catalog, types } = loadCatalog()
   const wonders = catalog.WONDERS
 
-  /* Guard the Dart enums. */
-  const themes = new Set(wonders.map((w) => w.theme))
-  const eras = new Set(wonders.map((w) => w.era))
-  const unknownTheme = [...themes].find((t) => !KNOWN_THEMES.includes(t))
-  const unknownEra = [...eras].find((e) => !KNOWN_ERAS.includes(e))
-  if (unknownTheme) {
-    throw new Error(
-      `theme "${unknownTheme}" is not in KNOWN_THEMES.\n` +
-        'Add it to WonderTheme in bible-wonders-flutter/lib/models/wonder.dart, ' +
-        'then to KNOWN_THEMES in this script.',
-    )
-  }
-  if (unknownEra) {
-    throw new Error(
-      `era "${unknownEra}" is not in KNOWN_ERAS.\n` +
-        'Add it to WonderEra in bible-wonders-flutter/lib/models/wonder.dart, ' +
-        'then to KNOWN_ERAS in this script.',
-    )
-  }
-
   const payload = {
-    /* Bumped by hand when the JSON shape changes in a way Dart must follow. */
+    /* Bumped by hand when the JSON shape changes in a way readers must follow. */
     schemaVersion: 1,
     source: 'lib/wonders/ (World English Bible, public domain)',
     count: wonders.length,

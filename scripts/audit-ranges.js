@@ -22,20 +22,15 @@
  *   node scripts/audit-ranges.js --all     # list every wonder, not just flags
  *
  * Run it after editing any card's reference. It reads the compiled catalog at
- * bible-wonders-flutter/assets/wonders.json, so run `npm run flutter:wonders`
- * first if the cards have changed since the last export.
+ * build/wonders.json, so run `npm run export:wonders` first if the cards have
+ * changed since the last export.
  */
 
 const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const catalogPath = path.join(
-  root,
-  'bible-wonders-flutter',
-  'assets',
-  'wonders.json',
-);
+const catalogPath = path.join(root, 'build', 'wonders.json');
 
 /* --- the shipped text ----------------------------------------------------- */
 
@@ -54,7 +49,7 @@ function loadChapters() {
   return chapters;
 }
 
-/** Split a chapter blob on its `[n]` markers, the way build-bible-db.js does. */
+/** Split a chapter blob on its `[n]` markers. */
 function versesOf(blob) {
   const marks = [];
   const re = /\[(\d+)\]\s*/g;
@@ -160,7 +155,7 @@ function main() {
   if (!fs.existsSync(catalogPath)) {
     console.error(
       `No compiled catalog at ${path.relative(root, catalogPath)}.\n` +
-        'Run `npm run flutter:wonders` first.',
+        'Run `npm run export:wonders` first.',
     );
     process.exit(1);
   }

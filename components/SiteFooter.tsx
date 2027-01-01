@@ -93,7 +93,15 @@ export default function SiteFooter({
             >
               Stefan
             </a>
-            . MIT License.
+            . MIT License.{' '}
+            <a
+              href="https://stefan.gift/sites/wonders-and-hope/privacy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-pine-100 dark:text-ocean-200 hover:underline"
+            >
+              Privacy policy
+            </a>
           </p>
         </div>
       </div>
